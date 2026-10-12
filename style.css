@@ -13,6 +13,8 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 html {
@@ -133,11 +135,32 @@ img {
     filter: drop-shadow(0 0 12px rgba(255, 241, 180, 0.28));
 }
 
-.content {
-    padding: 1.5rem 1.75rem 2rem;
+.content-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: relative;
+    z-index: 1;
+    align-items: stretch;
 }
 
-.social-title {
+.content-left,
+.content-right {
+    width: 100%;
+}
+
+.content-left {
+    padding: 1.5rem 1rem 2rem;
+}
+
+.content-right {
+    position: relative;
+    min-height: 100%;
+    border-left: 1px solid var(--panel-border);
+    padding: 1.5rem 1rem 2rem;
+}
+
+.social-title,
+.links-title {
     margin-bottom: 1.35rem;
     font-size: clamp(1.4rem, 3vw, 1.9rem);
     font-weight: 700;
@@ -145,22 +168,81 @@ img {
     text-align: center;
 }
 
+.links-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.link-item {
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    min-height: 4rem;
+    padding: 0.9rem 1rem;
+    overflow: hidden;
+    color: var(--text);
+    text-decoration: none;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    isolation: isolate;
+}
+
+.link-item::before {
+    position: absolute;
+    z-index: -1;
+    inset: -3px;
+    content: "";
+    background-size: 100% 100%, 95% 95%;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(1px);
+    transition: filter 180ms ease;
+}
+
+.moonlett-link::before {
+    background-image: linear-gradient(rgba(4, 7, 12, 0.35), rgba(4, 7, 12, 0.35)), url("img/moonlett.png");
+}
+
+.spaceship-link::before {
+    background-image: linear-gradient(rgba(4, 7, 12, 0.35), rgba(4, 7, 12, 0.35)), url("img/ourSpaceShipBanner.png");
+}
+
+.link-item:hover {
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.link-item:hover::before {
+    filter: blur(1px) brightness(1.08);
+}
+
+.link-label {
+    position: relative;
+    z-index: 1;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
 .social-links {
     display: grid;
-    justify-content: center;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
 }
 
 .social-item {
     display: flex;
     align-items: center;
-    padding: 1rem 5rem;
+    justify-content: space-between;
+    min-height: 4rem;
+    width: 100%;
+    padding: 0.9rem 1rem;
     color: var(--text);
     letter-spacing: 0.02em;
     text-decoration: none;
     border: 2px solid rgba(255, 255, 255, 0.534);
     background: rgba(0, 0, 0, 0.849);
 }
+
 .social-item:nth-child(2):hover {
     background: none;
 }
@@ -170,7 +252,6 @@ img {
 }
 
 .social-label {
-    min-width: 84px;
     font-weight: 700;
     color: white;
 }
