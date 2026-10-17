@@ -192,7 +192,7 @@ img {
     z-index: -1;
     inset: -3px;
     content: "";
-    background-size: 100% 100%, 95% 95%;
+    background-size: 100% 100%, 75% 100%;
     background-position: center;
     background-repeat: no-repeat;
     filter: blur(1px);
@@ -207,12 +207,12 @@ img {
     background-image: linear-gradient(rgba(4, 7, 12, 0.35), rgba(4, 7, 12, 0.35)), url("img/ourSpaceShipBanner.png");
 }
 
+.moontools-link::before {
+    background-image: linear-gradient(rgba(4, 7, 12, 0.35), rgba(4, 7, 12, 0.35)), url("img/MoonTools-logo.png");
+}
 .link-item:hover {
     border-color: rgba(255, 255, 255, 0.8);
-}
-
-.link-item:hover::before {
-    filter: blur(1px) brightness(1.08);
+    box-shadow: inset 0 0 12px rgba(244, 223, 165, 0.65), inset 0 0 28px rgba(244, 223, 165, 0.35);
 }
 
 .link-label {
